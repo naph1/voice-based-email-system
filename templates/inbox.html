@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inbox</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <h1>📥 Inbox</h1>
+    <input type="text" placeholder="Search mail...">
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Menu</h2>
+      <button id="start-speech">🎙️ Speak Command</button>
+      <a href="/">🏠 Home</a>
+      <a href="/inbox">📥 Inbox</a>
+      <a href="#">📤 Sent</a>
+      <a href="#">⚙️ Settings</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+      {% if inbox %}
+        <ul class="email-list">
+          {% for email in inbox %}
+            <li class="email-item">
+              <strong>To:</strong> {{ email.recipient }} <br>
+              <strong>Subject:</strong> {{ email.subject }} <br>
+              <p>{{ email.body }}</p>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p>No emails yet.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

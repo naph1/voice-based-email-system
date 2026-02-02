@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Voice Email Demo</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <h1>📧 Voice Email</h1>
+    <input type="text" placeholder="Search mail...">
+  </div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Menu</h2>
+      <a href="/">🏠 Home</a>
+      <a href="/inbox">📥 Inbox</a>
+      <a href="#">📤 Sent</a>
+      <a href="#">⚙️ Settings</a>
+    </div>
+
+    <!-- Main content -->
+    <div class="main">
+      <h2>Compose Email</h2>
+      <form id="compose-form">
+        <label>To:</label>
+        <input type="email" name="recipient" required>
+
+        <label>Subject:</label>
+        <input type="text" name="subject">
+
+        <label>Message:</label>
+        <textarea name="body" rows="5" required></textarea>
+
+        <button type="submit">Send</button>
+      </form>
+
+      <h2>Log</h2>
+      <pre id="log">Waiting for commands...</pre>
+    </div>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+<!-- 🎤 Center Microphone Icon -->
+<div id="mic-indicator">
+  <svg id="mic-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="cyan" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 1v10a3 3 0 0 0 6 0V1a3 3 0 0 0-6 0z" />
+    <path d="M19 10a7 7 0 0 1-14 0" />
+    <line x1="12" y1="19" x2="12" y2="23" />
+    <line x1="8" y1="23" x2="16" y2="23" />
+  </svg>
+</div>
+</body>
+</html>
